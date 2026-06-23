@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan Candra Pranata — IT Support & Network Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  :root{
+    --bg:#020806;
+    --bg2:#050d08;
+    --bg3:#071008;
+    --card:rgba(0,255,65,0.04);
+    --border:rgba(0,255,65,0.12);
+    --border2:rgba(0,255,65,0.35);
+    --text:#c8ffd4;
+    --muted:#4d8f5a;
+    --accent:#00ff41;
+    --accent2:#39ff78;
+    --accent3:#00d4ff;
+    --red:#ff2055;
+    --mono:'Share Tech Mono',monospace;
+    --display:'Orbitron',monospace;
+    --sans:'Rajdhani',sans-serif;
+    --vt:'VT323',monospace;
+  }
+
+  body{
+    font-family:var(--sans);
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+    overflow-x:hidden;
+    position:relative;
+    min-height:100vh;
+  }
+
+  #matrix-canvas{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    z-index:0;pointer-events:none;opacity:0.18;
+  }
+
+  body::after{
+    content:'';
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.08) 2px,rgba(0,0,0,0.08) 4px);
+  }
+
+  body::before{
+    content:'';
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(0,255,65,0.06) 0%,transparent 70%);
+  }
+
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(2,8,6,0.92);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border2);
+    padding:0 2rem;
+    display:flex;align-items:center;justify-content:space-between;
+    height:58px;
+  }
+  nav::after{
+    content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  }
+  .nav-logo{
+    font-family:var(--display);font-size:13px;color:var(--accent);
+    letter-spacing:0.15em;text-shadow:0 0 12px var(--accent);
+  }
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{
+    font-size:12px;color:var(--muted);text-decoration:none;
+    font-family:var(--mono);letter-spacing:0.08em;
+    transition:color 0.2s,text-shadow 0.2s;
+  }
+  .nav-links a:hover{color:var(--accent);text-shadow:0 0 8px var(--accent);}
+
+  .wrapper{position:relative;z-index:10;}
+
+  .hero{
+    min-height:100vh;display:flex;align-items:center;
+    padding:80px 2rem 4rem;max-width:1100px;margin:0 auto;gap:4rem;
+  }
+  .hero-text{flex:1;}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:11px;color:var(--accent);
+    background:rgba(0,255,65,0.07);border:1px solid rgba(0,255,65,0.3);
+    padding:5px 14px;border-radius:2px;margin-bottom:1.5rem;
+    letter-spacing:0.1em;text-shadow:0 0 6px var(--accent);
+  }
+  .hero-tag::before{content:'▶';font-size:9px;animation:blink 1.2s step-end infinite;}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+  .hero-boot{
+    font-family:var(--mono);font-size:12px;color:var(--muted);
+    margin-bottom:1.25rem;letter-spacing:0.05em;line-height:1.9;
+  }
+  .hero-boot .line::before{content:'> ';}
+  .hero-boot .ok{color:var(--accent);}
+
+  .hero h1{
+    font-family:var(--display);
+    font-size:clamp(2rem,4.5vw,3.5rem);
+    font-weight:900;line-height:1.1;
+    margin-bottom:0.75rem;letter-spacing:0.06em;
+    text-shadow:0 0 30px rgba(0,255,65,0.3);
+  }
+  .hero h1 .name-accent{color:var(--accent);text-shadow:0 0 20px var(--accent),0 0 40px rgba(0,255,65,0.4);}
+  .hero h1 .name-dim{color:var(--text);}
+
+  .hero-role{
+    font-family:var(--mono);font-size:15px;color:var(--accent3);
+    margin-bottom:1.5rem;letter-spacing:0.08em;
+    text-shadow:0 0 10px var(--accent3);
+  }
+  .hero-role::before{content:'// ';}
+
+  .hero-sub{
+    font-size:1rem;color:var(--muted);max-width:500px;
+    margin-bottom:2.5rem;line-height:1.8;font-family:var(--sans);font-weight:500;
+  }
+
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 22px;border-radius:2px;
+    font-size:13px;font-weight:600;text-decoration:none;
+    transition:all 0.2s;cursor:pointer;border:none;
+    font-family:var(--mono);letter-spacing:0.08em;
+  }
+  .btn-primary{
+    background:var(--accent);color:#010a04;
+    box-shadow:0 0 20px rgba(0,255,65,0.4);
+  }
+  .btn-primary:hover{background:var(--accent2);box-shadow:0 0 30px rgba(0,255,65,0.6);transform:translateY(-2px);}
+  .btn-ghost{
+    background:transparent;color:var(--accent);
+    border:1px solid var(--border2);
+  }
+  .btn-ghost:hover{background:rgba(0,255,65,0.07);box-shadow:0 0 15px rgba(0,255,65,0.2);transform:translateY(-2px);}
+
+  .hero-visual{
+    width:280px;flex-shrink:0;
+    display:flex;flex-direction:column;align-items:center;gap:1rem;
+  }
+  .avatar-frame{width:200px;height:200px;position:relative;}
+  .avatar-frame::before,.avatar-frame::after{
+    content:'';position:absolute;border:1px solid var(--accent);
+    animation:frame-spin 8s linear infinite;
+  }
+  .avatar-frame::before{inset:-8px;border-radius:2px;opacity:0.5;}
+  .avatar-frame::after{inset:-16px;border-radius:2px;opacity:0.2;animation-direction:reverse;animation-duration:12s;}
+  @keyframes frame-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .avatar-corners{position:absolute;inset:0;}
+  .corner{position:absolute;width:16px;height:16px;border-color:var(--accent);border-style:solid;opacity:0.9;}
+  .corner-tl{top:0;left:0;border-width:2px 0 0 2px;}
+  .corner-tr{top:0;right:0;border-width:2px 2px 0 0;}
+  .corner-bl{bottom:0;left:0;border-width:0 0 2px 2px;}
+  .corner-br{bottom:0;right:0;border-width:0 2px 2px 0;}
+  .avatar-inner{
+    width:100%;height:100%;
+    background:var(--bg3);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-size:2.5rem;font-weight:700;color:var(--accent);
+    overflow:hidden;position:relative;
+  }
+  .avatar-inner img{width:100%;height:100%;object-fit:cover;}
+  .avatar-inner::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 50%,rgba(0,255,65,0.08) 100%);
+    pointer-events:none;
+  }
+  .avatar-scan{
+    position:absolute;width:100%;height:2px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    animation:scan 3s linear infinite;top:0;opacity:0.7;
+  }
+  @keyframes scan{from{top:0}to{top:100%}}
+
+  .status-pill{
+    font-family:var(--mono);font-size:11px;color:var(--accent);
+    background:rgba(0,255,65,0.06);border:1px solid rgba(0,255,65,0.3);
+    padding:5px 14px;border-radius:2px;
+    display:flex;align-items:center;gap:8px;letter-spacing:0.08em;
+    text-shadow:0 0 6px var(--accent);
+  }
+  .status-pill::before{content:'●';font-size:7px;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.2}}
+
+  section{max-width:1100px;margin:0 auto;padding:4.5rem 2rem;}
+  .section-label{
+    font-family:var(--mono);font-size:11px;color:var(--accent);
+    letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem;
+  }
+  .section-label::before{content:'// ';}
+  .section-title{
+    font-family:var(--display);font-size:clamp(1.5rem,2.5vw,2.2rem);
+    font-weight:700;letter-spacing:0.06em;margin-bottom:0.5rem;
+    text-shadow:0 0 20px rgba(0,255,65,0.2);
+  }
+  .section-desc{color:var(--muted);max-width:580px;margin-bottom:2.5rem;font-family:var(--sans);font-weight:500;}
+
+  .divider{max-width:1100px;margin:0 auto;padding:0 2rem;}
+  .divider hr{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);}
+
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+  .skill-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:2px;padding:1.4rem;
+    transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s;
+    position:relative;overflow:hidden;
+  }
+  .skill-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    opacity:0;transition:opacity 0.2s;
+  }
+  .skill-card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,255,65,0.08);}
+  .skill-card:hover::before{opacity:1;}
+  .skill-icon{font-family:var(--vt);font-size:28px;color:var(--accent);margin-bottom:0.75rem;text-shadow:0 0 8px var(--accent);line-height:1;}
+  .skill-card h3{font-family:var(--display);font-size:12px;font-weight:600;margin-bottom:0.4rem;color:var(--accent2);letter-spacing:0.08em;}
+  .skill-card p{font-size:13px;color:var(--muted);line-height:1.6;font-family:var(--sans);}
+  .skill-bar-track{height:2px;background:rgba(0,255,65,0.1);border-radius:0;margin-top:0.75rem;overflow:hidden;}
+  .skill-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent) 0%,var(--accent3) 100%);box-shadow:0 0 6px var(--accent);}
+
+  .timeline{position:relative;padding-left:2rem;}
+  .timeline::before{
+    content:'';position:absolute;left:0;top:10px;bottom:0;
+    width:1px;background:linear-gradient(180deg,var(--accent),transparent);
+    box-shadow:0 0 6px var(--accent);
+  }
+  .timeline-item{position:relative;margin-bottom:2rem;}
+  .timeline-item::before{content:'■';position:absolute;left:-2.1rem;top:6px;color:var(--accent);font-size:9px;text-shadow:0 0 8px var(--accent);}
+  .timeline-date{font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:0.4rem;letter-spacing:0.06em;}
+  .timeline-card{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:1.4rem;transition:border-color 0.2s;}
+  .timeline-card:hover{border-color:var(--border2);}
+  .timeline-role{font-family:var(--display);font-size:14px;font-weight:700;margin-bottom:0.25rem;color:var(--text);letter-spacing:0.06em;}
+  .timeline-company{font-size:12px;color:var(--accent3);margin-bottom:0.9rem;font-family:var(--mono);text-shadow:0 0 6px rgba(0,212,255,0.4);}
+  .timeline-list{list-style:none;display:flex;flex-direction:column;gap:6px;}
+  .timeline-list li{font-size:13px;color:var(--muted);display:flex;gap:10px;font-family:var(--sans);}
+  .timeline-list li::before{content:'>';color:var(--accent);flex-shrink:0;font-family:var(--mono);}
+
+  .edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;}
+  .edu-card{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:1.4rem;display:flex;gap:1rem;align-items:flex-start;transition:border-color 0.2s;}
+  .edu-card:hover{border-color:var(--border2);}
+  .edu-icon{font-family:var(--vt);font-size:26px;color:var(--accent);flex-shrink:0;text-shadow:0 0 8px var(--accent);line-height:1;margin-top:2px;}
+  .edu-year{font-family:var(--mono);font-size:11px;color:var(--accent);}
+  .edu-school{font-family:var(--display);font-size:14px;font-weight:700;margin:2px 0;letter-spacing:0.04em;}
+  .edu-major{font-size:13px;color:var(--muted);font-family:var(--sans);}
+
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;margin-bottom:3rem;}
+  .project-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:2px;overflow:hidden;
+    transition:border-color 0.2s,transform 0.25s,box-shadow 0.25s;
+    cursor:pointer;display:flex;flex-direction:column;position:relative;
+  }
+  .project-card::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(0,255,65,0.03) 0%,transparent 60%);
+    pointer-events:none;z-index:1;
+  }
+  .project-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,255,65,0.1);}
+  .project-img{width:100%;aspect-ratio:16/9;background:var(--bg3);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  .project-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.35s;}
+  .project-card:hover .project-img img{transform:scale(1.04);}
+  .project-img-placeholder{font-family:var(--vt);font-size:3rem;opacity:0.3;color:var(--accent);}
+  .project-img-label{position:absolute;bottom:10px;left:10px;font-family:var(--mono);font-size:10px;background:rgba(0,0,0,0.8);color:var(--accent);padding:3px 10px;border-radius:0;border:1px solid rgba(0,255,65,0.3);letter-spacing:0.08em;}
+  .project-body{padding:1.2rem;flex:1;display:flex;flex-direction:column;}
+  .project-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:0.6rem;}
+  .project-tag{font-family:var(--mono);font-size:10px;color:var(--accent);background:rgba(0,255,65,0.07);border:1px solid rgba(0,255,65,0.25);padding:2px 9px;border-radius:0;letter-spacing:0.06em;}
+  .project-title{font-family:var(--display);font-size:14px;font-weight:700;margin-bottom:0.5rem;letter-spacing:0.05em;}
+  .project-desc{font-size:13px;color:var(--muted);line-height:1.65;flex:1;font-family:var(--sans);}
+  .project-footer{margin-top:0.9rem;padding-top:0.9rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+  .project-link{font-size:12px;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:5px;font-family:var(--mono);letter-spacing:0.06em;transition:text-shadow 0.2s;}
+  .project-link:hover{text-shadow:0 0 8px var(--accent);}
+
+  .modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,8,4,0.85);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:1.5rem;}
+  .modal-overlay.open{display:flex;}
+  .modal{background:#060d08;border:1px solid var(--border2);border-radius:2px;padding:2rem;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;box-shadow:0 0 60px rgba(0,255,65,0.1);position:relative;}
+  .modal::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+  .modal-actions{display:flex;gap:0.75rem;justify-content:flex-end;margin-top:1.5rem;}
+
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+  .contact-card{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:1.4rem;display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--text);transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s;}
+  .contact-card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,255,65,0.08);}
+  .contact-icon{width:40px;height:40px;border:1px solid rgba(0,255,65,0.3);display:flex;align-items:center;justify-content:center;font-family:var(--vt);font-size:22px;color:var(--accent);flex-shrink:0;text-shadow:0 0 8px var(--accent);}
+  .contact-type{font-size:11px;color:var(--muted);font-family:var(--mono);letter-spacing:0.06em;}
+  .contact-val{font-size:14px;font-weight:600;margin-top:2px;font-family:var(--sans);}
+
+  footer{border-top:1px solid var(--border);padding:2rem 2rem;max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+  .footer-mono{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.06em;}
+
+  @media(max-width:700px){
+    .hero{flex-direction:column-reverse;text-align:center;gap:2rem;}
+    .hero-ctas{justify-content:center;}
+    .hero-visual{width:180px;}
+    .avatar-frame{width:160px;height:160px;}
+    nav{padding:0 1rem;}
+    .nav-links{gap:1rem;}
+    section{padding:3rem 1.25rem;}
+    .skills-grid{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="matrix-canvas"></canvas>
+
+<div class="wrapper">
+<nav>
+  <div class="nav-logo">RCP</div>
+  <ul class="nav-links">
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#experience">exp</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">SYSTEM ONLINE — READY</div>
+    <h1>
+      <span class="name-accent">RYAN</span><br>
+      <span class="name-dim">CANDRA</span><br>
+      <span class="name-accent">PRANATA</span>
+    </h1>
+    <p class="hero-sub">Spesialis konfigurasi jaringan, embedded systems, dan troubleshooting infrastruktur IT. Berbasis di Denpasar, Bali — menempuh S1 Sistem Komputer di ITB STIKOM Bali.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary">lihat_project →</a>
+      <a href="#contact" class="btn btn-ghost">ping me</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-frame">
+      <div class="avatar-inner">
+        <img src="images/profil.jpg" alt="Ryan Candra Pranata" onerror="this.style.display='none'">
+        <div class="avatar-scan"></div>
+      </div>
+      <div class="avatar-corners">
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"><hr></div>
+
+<section id="skills">
+  <h2 class="section-title">SKILLS & KEAHLIAN</h2>
+  <p class="section-desc">Kemampuan yang dikembangkan selama pendidikan dan pengalaman magang di lapangan.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">[NET]</div>
+      <h3>KONFIGURASI JARINGAN</h3>
+      <p>Router, switch, fiber optik, UTP, konfigurasi dan instalasi di lapangan.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">[SYS]</div>
+      <h3>IT SUPPORT</h3>
+      <p>Troubleshooting hardware, software, CCTV, dan sistem jaringan klien.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">[MCU]</div>
+      <h3>EMBEDDED SYSTEMS</h3>
+      <p>Mikrokontroler dan sistem embedded untuk solusi berbasis hardware.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">[DEV]</div>
+      <h3>PEMROGRAMAN</h3>
+      <p>Dasar-dasar pemrograman untuk otomasi dan pengembangan solusi teknis.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">[DBG]</div>
+      <h3>PROBLEM SOLVING</h3>
+      <p>Analisis dan pemecahan masalah teknis secara sistematis di lapangan.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">[GRP]</div>
+      <h3>KERJA SAMA TIM</h3>
+      <p>Kolaborasi efektif dalam tim teknisi dan lintas departemen.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<section id="experience">
+  <h2 class="section-title">RIWAYAT KERJA</h2>
+  <p class="section-desc">Pengalaman magang di perusahaan telekomunikasi dan IT support.</p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <p class="timeline-date">20 Des 2021 – 19 Feb 2022</p>
+      <div class="timeline-card">
+        <p class="timeline-role">TEKNISI JARINGAN IT SUPPORT</p>
+        <p class="timeline-company">PT. Telkom Akses — [MAGANG]</p>
+        <ul class="timeline-list">
+          <li>Membantu pemasangan dan penyambungan kabel jaringan fiber optik dan UTP.</li>
+          <li>Membantu konfigurasi perangkat jaringan seperti router dan switch di lapangan.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">27 Jun 2022 – 3 Sep 2022</p>
+      <div class="timeline-card">
+        <p class="timeline-role">IT SUPPORT</p>
+        <p class="timeline-company">CV. Candra Mas — [MAGANG]</p>
+        <ul class="timeline-list">
+          <li>Membantu pemasangan dan instalasi kabel CCTV, telepon, dan jaringan di lokasi klien.</li>
+          <li>Melakukan pengujian dan troubleshooting sistem CCTV dan jaringan yang telah terpasang.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<section id="education">
+  <h2 class="section-title">PENDIDIKAN</h2>
+  <p class="section-desc">Latar belakang pendidikan formal di bidang teknologi komputer dan jaringan.</p>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-icon">[S1]</div>
+      <div>
+        <p class="edu-year">2023 — 2027</p>
+        <p class="edu-school">ITB STIKOM BALI</p>
+        <p class="edu-major">S1 Sistem Komputer</p>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">[TKJ]</div>
+      <div>
+        <p class="edu-year">2020 — 2023</p>
+        <p class="edu-school">SMK NEGERI 1 DENPASAR</p>
+        <p class="edu-major">Teknik Komputer dan Jaringan</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<section id="projects">
+  <h2 class="section-title">PROJECT SAYA</h2>
+  <div class="projects-grid" id="projectsGrid"></div>
+</section>
+
+<div class="divider"><hr></div>
+
+<section id="contact">
+  <h2 class="section-title">HUBUNGI SAYA</h2>
+  <p class="section-desc">Tersedia untuk project freelance, magang, atau peluang kerja di bidang IT.</p>
+  <div class="contact-grid">
+    <a href="tel:+628983155368" class="contact-card">
+      <div class="contact-icon">☎</div>
+      <div>
+        <p class="contact-type">telepon</p>
+        <p class="contact-val">+62 8983 1553 68</p>
+      </div>
+    </a>
+    <a href="mailto:ryncndra24@gmail.com" class="contact-card">
+      <div class="contact-icon">@</div>
+      <div>
+        <p class="contact-type">email</p>
+        <p class="contact-val">ryncndra24@gmail.com</p>
+      </div>
+    </a>
+    <div class="contact-card" style="cursor:default">
+      <div class="contact-icon">⌖</div>
+      <div>
+        <p class="contact-type">lokasi</p>
+        <p class="contact-val">Denpasar, Bali</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-mono">© 2025 ryan_candra_pranata</span>
+</footer>
+</div>
+
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <div id="detailContent"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeDetail()">[ TUTUP ]</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const projects=[
+  {
+    title:"SISTEM MITIGASI KECELAKAAN",
+    tags:["IoT","ESP32","AI"],
+    desc:"MICEL — sistem deteksi dan respons kecelakaan berbasis IoT dan AI menggunakan ESP32. Sensor IMU GY-61 membaca getaran real-time, diproses algoritma AI Decision Tree. Jika kecelakaan terdeteksi: audio alert, SMS/telepon darurat via SIM800L, dan tracking GPS NEO-6M. Dashboard mobile via MQTT.",
+    emoji:"[MCU]",
+    img:"images/micel.jpeg",
+    link:"https://github.com/RynHerz/Portofolio3"
+  },
+  {
+    title:"SMART CAT FEEDER SYSTEM",
+    tags:["IoT","ESP32","WiFi"],
+    desc:"Sistem pemberi makan kucing otomatis berbasis ESP32. Timer terjadwal menggerakkan servo motor untuk mengeluarkan takaran pakan. Kontrol remote via smartphone melalui koneksi WiFi — pantau dan atur jadwal dari mana saja.",
+    emoji:"[CAT]",
+    img:"images/smartcat.jpg",
+    link:"https://github.com/RynHerz/Portofolio1"
+  },
+  {
+    title:"SMART PARKING SYSTEM",
+    tags:["IoT","Arduino","Sensor"],
+    desc:"Sistem parkir otomatis berbasis Arduino Uno. Sensor ultrasonik mendeteksi kendaraan — palang terbuka otomatis via servo motor. Setiap slot dilengkapi sensor untuk deteksi ketersediaan, ditampilkan real-time via LCD/LED indikator.",
+    emoji:"[PRK]",
+    img:"images/smart-parkir.jpg",
+    link:"https://github.com/RynHerz/Portofolio2"
+  }
+];
+
+function renderProjects(){
+  const grid=document.getElementById('projectsGrid');
+  grid.innerHTML='';
+  projects.forEach((p,i)=>{
+    const card=document.createElement('div');
+    card.className='project-card';
+    card.onclick=()=>openDetail(i);
+    const imgHtml=p.img
+      ?`<img src="${p.img}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">`
+      :`<div class="project-img-placeholder">${p.emoji||'[?]'}</div>`;
+    const tagsHtml=p.tags.map(t=>`<span class="project-tag">${t}</span>`).join('');
+    card.innerHTML=`
+      <div class="project-img">${imgHtml}<span class="project-img-label">${p.tags[0]||'PROJECT'}</span></div>
+      <div class="project-body">
+        <div class="project-tags">${tagsHtml}</div>
+        <p class="project-title">${p.title}</p>
+        <p class="project-desc">${p.desc}</p>
+        <div class="project-footer"><span class="project-link">${p.link?'open_project →':'./lihat_detail →'}</span></div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function openDetail(i){
+  const p=projects[i];
+  const imgHtml=p.img
+    ?`<img src="${p.img}" alt="${p.title}" style="width:100%;border-radius:2px;margin-bottom:1.25rem;object-fit:cover;max-height:220px;" onerror="this.style.display='none'">`
+    :`<div style="font-family:var(--vt);font-size:3rem;text-align:center;padding:1.5rem 0;background:var(--bg3);margin-bottom:1.25rem;color:var(--accent);">${p.emoji}</div>`;
+  const tagsHtml=p.tags.map(t=>`<span class="project-tag">${t}</span>`).join('');
+  const linkHtml=p.link?`<br><a href="${p.link}" target="_blank" class="btn btn-primary" style="text-decoration:none;margin-top:1rem;display:inline-flex;">open_project ↗</a>`:'';
+  document.getElementById('detailContent').innerHTML=`
+    ${imgHtml}
+    <div class="project-tags" style="margin-bottom:0.75rem;">${tagsHtml}</div>
+    <p style="font-family:var(--display);font-size:16px;font-weight:700;margin-bottom:0.75rem;letter-spacing:0.06em;">${p.title}</p>
+    <p style="color:var(--muted);font-size:13px;line-height:1.75;font-family:var(--sans);">${p.desc}</p>
+    ${linkHtml}`;
+  document.getElementById('detailModal').classList.add('open');
+}
+
+function closeDetail(){document.getElementById('detailModal').classList.remove('open');}
+document.getElementById('detailModal').addEventListener('click',function(e){if(e.target===this)closeDetail();});
+
+renderProjects();
+
+/* MATRIX RAIN */
+const canvas=document.getElementById('matrix-canvas');
+const ctx=canvas.getContext('2d');
+
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+
+const chars='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*<>?/\\|{}[]';
+const fontSize=14;
+let cols=Math.floor(canvas.width/fontSize);
+let drops=Array(cols).fill(1);
+
+function drawMatrix(){
+  ctx.fillStyle='rgba(2,8,6,0.05)';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.font=fontSize+'px Share Tech Mono,monospace';
+  for(let i=0;i<drops.length;i++){
+    const char=chars[Math.floor(Math.random()*chars.length)];
+    const bright=Math.random()>0.95;
+    ctx.fillStyle=bright?'#ffffff':'#00ff41';
+    ctx.fillText(char,i*fontSize,drops[i]*fontSize);
+    if(drops[i]*fontSize>canvas.height&&Math.random()>0.975)drops[i]=0;
+    drops[i]++;
+  }
+}
+
+setInterval(drawMatrix,50);
+</script>
+</body>
+</html>
